@@ -1,0 +1,13 @@
+# Context for packages/dreidel-server/Dockerfile (built from the repo root by Disco).
+**/node_modules
+**/dist
+**/.svelte-kit
+**/build
+.git
+.github
+.idea
+archive
+packages/ui
+packages/spotify
+packages/synth-builder
+packages/model

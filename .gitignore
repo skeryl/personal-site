@@ -3,3 +3,5 @@
 /**/node_modules/
 packages/personal-site-ui/public/scripts/
 packages/ui/src/routes/journal/**/*
+# build output of the game server
+packages/dreidel-server/dist/
