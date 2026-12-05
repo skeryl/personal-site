@@ -25,27 +25,28 @@ The site's dev server points at `ws://localhost:8000` on localhost by default
 
 ## Deploy on Disco
 
-`/disco.json` at the repository root describes this service: a `web` service
-built from `packages/dreidel-server/Dockerfile` with the repository root as
-the build context, listening on 8000. Disco's Caddy reverse proxy carries the
-WebSocket upgrade through without extra configuration.
+`/disco.json` at the repository root describes this service: a `web` service built from
+`packages/dreidel-server/Dockerfile` with the repository root as the build context, listening on 8000. Disco's Caddy reverse proxy carries the WebSocket upgrade through without extra
+configuration.
+
+The `dreidel-server` job in `.github/workflows/deploy.yml` does the deploying, with the same
+`DISCO_HOST` and `DISCO_API_KEY` secrets the PR previews use. On its first run it creates the
+project `dreidel` at `https://dreidel.<disco host>` pointed at this repository's `main`; on every
+run it asks Disco to deploy the pushed commit and follows the build log until it settles. The
+repository is public, so Disco clones it without a GitHub app; that is also why a push does not
+deploy by itself and the job has to ask.
+
+The same workflows export `PUBLIC_DREIDEL_WS_URL=wss://dreidel.<disco host>` to the site build,
+so the page connects there by default. Previews do too, which is why `ALLOWED_ORIGINS` is left
+unset: the preview origins change with every PR.
+
+To do any of it by hand instead:
 
 ```sh
-# once, against the Disco host that already runs the PR previews
 disco projects:add --name dreidel --github skeryl/personal-site --branch main
-#   add --domain dreidel.example.com to serve it from your own name; without
-#   it the project is served from dreidel.<your disco host>
-
-disco env:set --project dreidel ALLOWED_ORIGINS=https://skeryl.github.io
 disco deploy --project dreidel
 disco logs --project dreidel
 ```
 
-Then set `PUBLIC_DREIDEL_WS_URL=wss://<that domain>` where the site is built
-(a repository variable read by the Pages workflow, or `.env` locally) so the
-page connects there by default. Until then the page's "server" field takes
-any address.
-
-Every push to `main` redeploys the project. The image build installs only
-this package and `@sc/dreidel`, so it needs no access to the private
-registry the site's root `package.json` points at.
+The image build installs only this package and `@sc/dreidel`, so it needs no access to the
+private registry the site's root `package.json` points at.

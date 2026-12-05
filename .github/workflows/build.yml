@@ -109,6 +109,13 @@ jobs:
       - run: npm install
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Point the dreidel page at its server
+        env:
+          DISCO_HOST: ${{ secrets.DISCO_HOST }}
+        run: |
+          if [ -n "$DISCO_HOST" ]; then
+            echo "PUBLIC_DREIDEL_WS_URL=wss://dreidel.$DISCO_HOST" >> "$GITHUB_ENV"
+          fi
       - name: build
         run: npm run build -w @sc/ui
       - name: Upload build output

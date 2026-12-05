@@ -45,6 +45,17 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # The page connects to the dreidel server by default only when the
+      # address is known at build time. Forks without the secret get the
+      # page's own address field instead of a broken default.
+      - name: Point the dreidel page at its server
+        env:
+          DISCO_HOST: ${{ secrets.DISCO_HOST }}
+        run: |
+          if [ -n "$DISCO_HOST" ]; then
+            echo "PUBLIC_DREIDEL_WS_URL=wss://dreidel.$DISCO_HOST" >> "$GITHUB_ENV"
+          fi
+
       - name: build
         run: npm run build -w @sc/ui
 
@@ -70,3 +81,82 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+  # The dreidel game server (packages/dreidel-server) runs on the same Disco
+  # host as the PR previews. Disco builds it from /disco.json at this commit;
+  # the repository is public, so the server clones it without a GitHub app,
+  # which also means a push does not deploy on its own. This job is the push.
+  dreidel-server:
+    name: Deploy dreidel server
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # Disco runs deployments in arrival order, so two pushes close together
+    # are safe, but there is no point building a commit that is already stale.
+    concurrency:
+      group: disco-dreidel
+      cancel-in-progress: true
+    env:
+      DISCO_HOST: ${{ secrets.DISCO_HOST }}
+      DISCO_API_KEY: ${{ secrets.DISCO_API_KEY }}
+      PROJECT: dreidel
+      REPO: ${{ github.repository }}
+      BRANCH: main
+      COMMIT: ${{ github.sha }}
+    steps:
+      - name: Create the project on first run, then deploy this commit
+        run: |
+          set -euo pipefail
+          if [ -z "$DISCO_HOST" ] || [ -z "$DISCO_API_KEY" ]; then
+            echo "::warning::DISCO_HOST or DISCO_API_KEY is not set; skipping the game server deploy"
+            exit 0
+          fi
+          echo "::add-mask::$DISCO_API_KEY"
+          api="https://$DISCO_HOST/api"
+          disco() { curl -sS --fail-with-body -u "$DISCO_API_KEY:" -H 'content-type: application/json' "$@"; }
+
+          status=$(curl -sS -o /dev/null -w '%{http_code}' -u "$DISCO_API_KEY:" "$api/projects/$PROJECT")
+          case "$status" in
+            200)
+              echo "Deploying $PROJECT at $COMMIT"
+              number=$(disco -X POST "$api/projects/$PROJECT/deployments" \
+                -d "{\"commit\":\"$COMMIT\"}" | jq -r '.deployment.number')
+              ;;
+            404)
+              # Same convention as the previews: <project>.<host>, which the
+              # host's wildcard DNS record already serves. Creating the project
+              # queues its first deployment.
+              echo "Creating $PROJECT from $REPO ($BRANCH) at https://$PROJECT.$DISCO_HOST"
+              number=$(jq -n --arg name "$PROJECT" --arg repo "$REPO" --arg branch "$BRANCH" \
+                --arg domain "$PROJECT.$DISCO_HOST" --arg commit "$COMMIT" \
+                '{name: $name, githubRepo: $repo, branch: $branch, domain: $domain, commit: $commit}' \
+                | disco -X POST "$api/projects" -d @- | jq -r '.deployment.number')
+              ;;
+            *)
+              echo "::error::Disco answered $status when asked about project $PROJECT"
+              exit 1
+              ;;
+          esac
+          if [ -z "$number" ] || [ "$number" = "null" ]; then
+            echo "::error::Disco did not queue a deployment"
+            exit 1
+          fi
+          echo "DEPLOYMENT=$number" >> "$GITHUB_ENV"
+
+      - name: Follow the build
+        if: env.DEPLOYMENT != ''
+        run: |
+          set -euo pipefail
+          api="https://$DISCO_HOST/api"
+          echo "Deployment $DEPLOYMENT"
+          # Server-sent events: one "output" event per line of build log, then
+          # an "end" event once the deployment has settled either way.
+          timeout 20m curl -sSN -u "$DISCO_API_KEY:" \
+            "$api/projects/$PROJECT/deployments/$DEPLOYMENT/output" \
+            | while IFS= read -r line; do
+                case "$line" in
+                  data:*) printf '%s' "${line#data:}" | jq -r '.text // empty' 2>/dev/null || true ;;
+                esac
+              done
+          final=$(curl -sS --fail-with-body -u "$DISCO_API_KEY:" "$api/projects/$PROJECT/deployments" \
+            | jq -r --argjson n "$DEPLOYMENT" '.deployments[] | select(.number == $n) | .status')
+          echo "Deployment $DEPLOYMENT finished with status $final"
+          [ "$final" = "COMPLETE" ]
