@@ -1,0 +1,12 @@
+{
+  "name": "@sc/dreidel",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dreidel rules, game controller and wire protocol shared by the site and the game server.",
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts",
+  "dependencies": {
+    "zod": "^4.1.0"
+  }
+}

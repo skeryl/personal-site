@@ -7,6 +7,7 @@ import cell from "$lib/entries/cell";
 import chrysanthemum from "$lib/entries/chrysanthemum";
 import cubePegTorusHole from "$lib/entries/cube-peg-torus-hole";
 import downSouth from "$lib/entries/down-south";
+import dreidel from "$lib/entries/dreidel";
 import follow from "$lib/entries/follow";
 import gravitySwell from "$lib/entries/gravity-swell";
 import mathJourney from "$lib/entries/math-journey";
@@ -35,6 +36,7 @@ const posts = {
     [chrysanthemum.summary.id]: chrysanthemum,
     [cubePegTorusHole.summary.id]: cubePegTorusHole,
     [downSouth.summary.id]: downSouth,
+    [dreidel.summary.id]: dreidel,
     [follow.summary.id]: follow,
     [gravitySwell.summary.id]: gravitySwell,
     [mathJourney.summary.id]: mathJourney,
