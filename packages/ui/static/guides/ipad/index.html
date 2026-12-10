@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Child's iPad, Step by Step</title>
+<meta name="description" content="A click-through guide to setting up an iPad safely for a child, with Apple's Family Sharing, Child Account and Screen Time parental controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, patient, plain words for someone new to iPads; big type, one idea per page
+   IDEA a choose-your-own-adventure book: each page ends with "turn to" side trips, and a bookmark takes you back
+   PICTURE an illustrated iPad with a shield, linked to a parent's phone, on a sunny blue field
+   COLOUR sky blue field, deep ink, coral accent for every "go" action; white pages
+   TYPE Nunito 800-900 for titles, Nunito 500 body at 18px; LAYOUT one centered column, 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#14213d,#eef3fb);--soft:light-dark(#4a5875,#aebad0);--sky:light-dark(#cfe8ff,#18304f);--sky2:light-dark(#e9f4ff,#14263f);--coral:light-dark(#e2553a,#ff8a6e);--line:light-dark(#dbe3ee,#2a3d5a);--card:light-dark(#ffffff,#16243a);--ok:light-dark(#1f7a4d,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+a{color:var(--coral)}
+button,.btn{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;padding:10px max(4vw,14px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:800}
+.back[hidden]{display:none}
+.home{min-height:48px;padding:0 14px;border-radius:999px;border:0;background:none;color:var(--soft);font-weight:700}
+.trail{flex:1 1 100%;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 6px}
+.trail button{border:0;background:none;color:var(--soft);padding:2px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.trail span{color:var(--ink);font-weight:800}
+</style>
+<nav class="bar" aria-label="Guide navigation"><div class="bar-in">
+  <button class="back" id="back" hidden>&larr; <span id="backlbl">Back</span></button>
+  <button class="home" id="home">Start page</button>
+  <div class="trail" id="trail" aria-label="Your path"></div>
+</div></nav>
+
+<style>
+.hero{background:var(--sky);padding:clamp(24px,5vw,56px) max(5vw,16px) clamp(24px,4vw,44px)}
+.hero-in{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.hero h1{font-size:clamp(34px,6vw,50px)}
+.hero p{margin:0;font-size:19px;max-width:34em}
+.art{width:100%;height:auto;max-height:300px}
+</style>
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <svg class="art" viewBox="0 0 640 280" role="img" aria-label="A child's iPad with a shield on its screen, connected by a dotted line to a parent's phone with an approve button">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6effa"/></linearGradient></defs>
+      <ellipse cx="250" cy="258" rx="190" ry="14" fill="#14213d" opacity=".12"/>
+      <ellipse cx="520" cy="258" rx="70" ry="10" fill="#14213d" opacity=".12"/>
+      <rect x="80" y="20" width="340" height="232" rx="26" fill="#14213d"/>
+      <rect x="96" y="36" width="308" height="200" rx="12" fill="url(#g1)"/>
+      <g fill="#cfe8ff"><rect x="118" y="58" width="44" height="44" rx="11"/><rect x="176" y="58" width="44" height="44" rx="11"/><rect x="118" y="116" width="44" height="44" rx="11"/><rect x="118" y="174" width="44" height="44" rx="11" opacity=".5"/></g>
+      <path d="M300 66 l56 20 v40 c0 36 -26 58 -56 70 c-30 -12 -56 -34 -56 -70 v-40z" fill="#e2553a"/>
+      <path d="M300 66 l56 20 v40 c0 36 -26 58 -56 70z" fill="#c8432b"/>
+      <path d="M276 128 l16 16 l32 -34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M420 140 C 450 140 450 120 478 120" fill="none" stroke="#14213d" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <rect x="474" y="70" width="96" height="182" rx="20" fill="#14213d"/>
+      <rect x="484" y="84" width="76" height="154" rx="10" fill="#fff"/>
+      <rect x="494" y="104" width="56" height="8" rx="4" fill="#cfe8ff"/>
+      <rect x="494" y="120" width="40" height="8" rx="4" fill="#cfe8ff"/>
+      <rect x="494" y="188" width="56" height="26" rx="13" fill="#e2553a"/>
+      <text x="522" y="206" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#fff">Approve</text>
+    </svg>
+    <div>
+      <h1>Setting up your child's iPad, one step at a time</h1>
+      <p>Tap a step to begin. Whenever a word is unfamiliar, tap <b>Learn more</b>. The <b>Back</b> button always returns you to where you were.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:clamp(22px,4vw,44px) max(5vw,16px) 64px}
+main h1{font-size:clamp(30px,5vw,42px)}
+main h2{font-size:24px;margin-top:1.4em}
+.kick{font-size:15px;font-weight:800;color:var(--coral);margin:0 0 6px}
+.plain{background:var(--sky2);border-radius:16px;padding:16px 20px;margin:18px 0}
+.plain b:first-child{display:block;font-size:15px;color:var(--soft);margin-bottom:2px}
+.warn{border-left:5px solid var(--coral);padding:6px 0 6px 16px;margin:18px 0}
+ol.steps{padding-left:1.4em}ol.steps li{margin:.5em 0;padding-left:.3em}
+.path{display:grid;gap:12px;margin:8px 0 0;padding:0;list-style:none}
+.go{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:64px;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.go:hover{border-color:var(--coral)}
+.go .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-weight:900}
+.go .t{flex:1}.go .t b{display:block;font-size:19px}.go .t small{color:var(--soft);font-size:15px}
+.go .arr{color:var(--coral);font-weight:900;font-size:22px}
+.more{margin-top:28px;padding-top:18px;border-top:2px dashed var(--line)}
+.more h2{margin-top:0;font-size:20px}
+.side{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;min-height:52px;margin:8px 0;padding:10px 16px;border-radius:12px;border:0;background:var(--sky2);color:var(--ink);font-weight:800}
+.side::after{content:"Learn more \2192";flex:none;color:var(--coral);font-size:15px}
+.inl{border:0;background:none;padding:0;color:var(--coral);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.next{display:inline-flex;align-items:center;gap:8px;min-height:52px;margin-top:26px;padding:0 24px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:900}
+.where{display:inline-block;background:var(--sky2);border-radius:8px;padding:0 8px;font-weight:800}
+.rows{display:grid;gap:10px;margin:14px 0}
+.check{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.check input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.check:has(input:checked){border-color:var(--ok)}.check:has(input:checked) span{color:var(--soft);text-decoration:line-through}
+.prog{font-weight:800;color:var(--ok)}
+.src{font-size:15px;color:var(--soft)}
+#page{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+</style>
+<main id="page" tabindex="-1" aria-live="polite"></main>
+
+<style>
+footer{background:var(--sky);padding:22px max(5vw,16px);font-size:15px;color:var(--ink)}
+footer div{max-width:760px;margin:0 auto}
+</style>
+<footer><div>Based on Apple Support's child safety guide for iOS and iPadOS 27, checked December 2026. Menu names can shift slightly between updates.</div></footer>
+
+<script>
+{
+const W = (id, label) => `<button class="inl" data-go="${id}">${label}</button>`;
+const P = {
+home:{title:"Start page",body:`
+<p class="kick">Your path</p>
+<h1>Four steps, roughly 30 minutes</h1>
+<p>Do this before you give the iPad to your child, with your own iPhone next to it. Go in order; each step ends with a button to the next.</p>
+<ul class="path">
+ <li><button class="go" data-go="start"><span class="n">0</span><span class="t"><b>Before you start</b><small>What you need on hand</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="part1"><span class="n">1</span><span class="t"><b>Set up the iPad with your child's own account</b><small>The iPad walks you through it</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="part2"><span class="n">2</span><span class="t"><b>Lock the settings with a secret code</b><small>The most important step</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="part3"><span class="n">3</span><span class="t"><b>Check the safety settings</b><small>Eight settings that matter at age 11</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="part4"><span class="n">4</span><span class="t"><b>After setup: the day-to-day</b><small>Approving requests in seconds</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="checklist"><span class="n">&#10003;</span><span class="t"><b>Final checklist</b><small>Tick things off as you go</small></span><span class="arr">&rarr;</span></button></li>
+</ul>`},
+
+start:{title:"Before you start",kick:"Step 0",body:`
+<h1>Before you start</h1>
+<div class="plain"><b>The big idea</b>The iPad gets its own ${W("child-account","Child Account")} for your child. That account joins your ${W("family-sharing","Family Sharing")} group. You then control everything from your own phone, and your child sends requests ("Can I get this app?") that you approve with one tap.</div>
+<h2>What you need</h2>
+<ol class="steps">
+<li><b>Decide which of you is the ${W("organizer","organizer")}.</b> That's the adult who manages the iPad day to day.</li>
+<li><b>The organizer's iPhone or iPad</b>, with the Apple Account password handy. A Mac works too; an Android phone or Windows PC can't manage the iPad.</li>
+<li><b>Your child's birth date.</b> Apple uses it to turn on age-right protections automatically.</li>
+<li><b>Every family iPhone and iPad ${W("update","updated to version 27")}</b> or later.</li>
+<li><b>Wi-Fi</b> for the new iPad.</li>
+</ol>`,
+more:["family-sharing","setup-family","organizer","child-account","update"],next:"part1"},
+
+"family-sharing":{title:"What is Family Sharing?",kick:"Learn more",body:`
+<h1>What is Family Sharing?</h1>
+<div class="plain"><b>In plain words</b>It's a free Apple feature that links the Apple Accounts of up to six family members into one "family group."</div>
+<p>Each person keeps their own account and password. Being in the same group lets you:</p>
+<ul>
+<li><b>Manage a child's device</b> from your own phone. This is the part we need.</li>
+<li>Share app purchases and subscriptions, so you don't pay twice.</li>
+<li>Help find each other's lost devices.</li>
+</ul>
+<p>One adult starts the group and invites everyone else. Apple calls that person the ${W("organizer","organizer")}.</p>
+<div class="warn"><b>Good to know:</b> a person can only be in one family group at a time. A child under 13 already in another group has to be moved, not removed (see ${W("setup-family","setting up Family Sharing")}).</div>`,
+more:["setup-family","child-account"]},
+
+"setup-family":{title:"Setting up Family Sharing",kick:"Learn more",body:`
+<h1>How to set up Family Sharing</h1>
+<p>Do this on <b>your own iPhone</b> (the organizer's). It takes about two minutes.</p>
+<ol class="steps">
+<li>Open the <b>Settings</b> app (the grey gear).</li>
+<li>Tap <b>your name</b> at the very top.</li>
+<li>Tap <b>Family</b>. On newer phones, <b>Family</b> may also appear right under your name on the main Settings screen.</li>
+<li>Follow the on-screen instructions to start your group.</li>
+</ol>
+<p>Your child gets added in the next part, when you ${W("child-account","create their Child Account")}.</p>
+<div class="warn"><b>Already in a family group?</b> If you share purchases with other relatives, you may already be in a group. Check <span class="where">Settings &rarr; your name &rarr; Family</span> first. If your child is already in someone else's group, Apple won't let a child under 13 simply be removed. Instead, you invite your child into your group in person, and the current organizer approves the move.</div>`,
+more:["child-account","organizer"]},
+
+organizer:{title:"Who should be the organizer?",kick:"Learn more",body:`
+<h1>Who should be the organizer?</h1>
+<div class="plain"><b>In plain words</b>The organizer is the "head" of the family group: the adult whose phone gets the requests and who can change the settings.</div>
+<ul>
+<li>Pick whichever of you is most comfortable with an iPhone and will see notifications quickly.</li>
+<li>The other can be added later as a <b>parent or guardian</b>, so you can both approve requests.</li>
+<li>The organizer must be an adult, and managing from your own iPhone, iPad or Mac is easiest. In a pinch, settings can also be changed on your child's iPad itself using your secret Screen Time code.</li>
+</ul>`},
+
+"child-account":{title:"What is a Child Account?",kick:"Learn more",body:`
+<h1>What is a Child Account?</h1>
+<div class="plain"><b>In plain words</b>Your child's own Apple login, marked as belonging to a child, which switches on protections that fit their age.</div>
+<p>Apple <b>requires</b> one for children under 13, so at 11 your child needs one. Your child should never use an adult's account, even yours.</p>
+<h2>Two ways to create it</h2>
+<ol class="steps">
+<li><b>Easiest:</b> while setting up the new iPad, choose <b>Create New Child Account</b> (see ${W("part1","Step 1")}).</li>
+<li><b>From your iPhone ahead of time:</b> open <span class="where">Settings &rarr; Family</span>, tap <b>Add</b>, then <b>Create Child Account</b>. Enter your child's name and birthday and follow the prompts.</li>
+</ol>
+<div class="warn"><b>Wrong birthday?</b> If your child already has an account with the wrong birth date (for example, an older account made as an adult), it can be corrected. Apple's article "Change an Apple Account to a Child Account" explains how.</div>`,
+more:["family-sharing"]},
+
+update:{title:"Updating the software",kick:"Learn more",body:`
+<h1>How to update an iPhone or iPad</h1>
+<p>Apple's newest parental controls only work when <b>every</b> iPhone and iPad in the family group runs version 27 or later. Do this on each device:</p>
+<ol class="steps">
+<li>Plug it in and connect to Wi-Fi.</li>
+<li>Open <span class="where">Settings &rarr; General &rarr; Software Update</span>.</li>
+<li>If an update is listed, tap <b>Update Now</b> and wait. It can take a while, and the device will restart.</li>
+</ol>
+<p>If it says "up to date" and shows version 27 or higher, you're set.</p>`},
+
+part1:{title:"Step 1: Set up the iPad",kick:"Step 1",body:`
+<h1>Set up the iPad with your child's own account</h1>
+<p>The iPad guides you through this the first time it's turned on. Keep your iPhone next to it with Bluetooth on.</p>
+<ol class="steps">
+<li><b>Turn on the iPad.</b> Hold the top button until the Apple logo appears.</li>
+<li><b>Choose your language and country.</b></li>
+<li><b>${W("quick-start","Quick Start")}:</b> bring your iPhone close. When a swirly pattern appears on the iPad, point your iPhone's camera at it. No iPhone handy? Tap <b>Set up Without Another Device</b>.</li>
+<li><b>Choose who will use this iPad.</b> Pick your child's name, or tap <b>Create New Child Account</b> and enter their name and birth date.</li>
+<li><b>Choose ${W("starter-apps","starting apps")}.</b> Start small; you can add more anytime.</li>
+<li><b>Accept the suggested parental controls</b>, then follow the remaining prompts.</li>
+<li><b>Set the unlock code</b> your child will use to open the iPad. This is <i>their</i> code; you set your own ${W("two-codes","separate code")} in Step 2.</li>
+</ol>
+<div class="warn"><b>Already set up with an adult's account?</b> Then ${W("erase","start over")} first, or the iPad stays an adult's iPad with no protections.</div>`,
+more:["quick-start","child-account","starter-apps","erase"],next:"part2"},
+
+"quick-start":{title:"What is Quick Start?",kick:"Learn more",body:`
+<h1>What is Quick Start?</h1>
+<div class="plain"><b>In plain words</b>A shortcut that lets your iPhone "talk" to the new iPad so you type less during setup.</div>
+<ul>
+<li>Your iPhone needs Bluetooth on. Check by swiping down from the top-right corner of your iPhone; the Bluetooth symbol should be lit.</li>
+<li>Hold your iPhone close to the iPad.</li>
+<li>If nothing happens, tap <b>Set up Without Another Device</b> on the iPad. It just means a few more screens to fill in.</li>
+</ul>`},
+
+"starter-apps":{title:"Choosing starting apps",kick:"Learn more",body:`
+<h1>Choosing your child's starting apps</h1>
+<p>During setup, the iPad offers three choices:</p>
+<ul>
+<li><b>A few essentials</b>: the basics only. Best if you're unsure.</li>
+<li><b>A starter set</b>: Apple's ready-made selection.</li>
+<li><b>Only the apps you pick</b>: full control.</li>
+</ul>
+<p>Whatever you choose, your child can ask for more later and you approve each one. Starting small is easier than taking apps away.</p>`},
+
+erase:{title:"Starting the iPad over",kick:"Learn more",body:`
+<h1>Starting the iPad over</h1>
+<p>Only do this if the iPad was already set up with an adult's account (for example, if you tried it out first). It wipes the iPad back to brand new.</p>
+<ol class="steps">
+<li>Open <span class="where">Settings &rarr; General &rarr; Transfer or Reset iPad</span>.</li>
+<li>Tap <b>Erase All Content and Settings</b>.</li>
+<li>Enter the passcode and Apple Account password if asked.</li>
+<li>When it restarts, go back to ${W("part1","Step 1")} and begin again.</li>
+</ol>`},
+
+part2:{title:"Step 2: The secret code",kick:"Step 2",body:`
+<h1>Lock the settings with a secret code</h1>
+<p>This is the most important step. Without this code, your child can simply switch the controls off. Do it on <b>your iPhone</b>, not the iPad:</p>
+<ol class="steps">
+<li>Open <b>Settings</b> and tap <b>Family</b>.</li>
+<li>Tap your child's name.</li>
+<li>Tap <b>Passcode &amp; Management</b>, then <b>Lock Screen Time Settings</b>.</li>
+<li>Type a 4-digit code twice.</li>
+</ol>
+<h2>Picking the code</h2>
+<ul>
+<li>Different from your child's unlock code and your own phone code. Kids watch fingers.</li>
+<li>No birthdays, phone numbers or patterns like 1234.</li>
+<li>Write it down somewhere your child can't find it.</li>
+<li>Now and then, check <b>Last used</b> on that same screen. A time you don't recognise means it may have been guessed: change it.</li>
+</ul>
+<div class="warn"><b>One more thing:</b> add yourselves to your child's <b>Contacts</b> app on the iPad, so their requests reach you.</div>`,
+more:["two-codes","forgot-code"],next:"part3"},
+
+"two-codes":{title:"Two different codes",kick:"Learn more",body:`
+<h1>Why there are two codes</h1>
+<div class="plain"><b>In plain words</b>One code opens the iPad. The other protects the rules.</div>
+<ul>
+<li><b>Unlock code</b>: your child knows it and types it to open the iPad, like a front-door key.</li>
+<li><b>Screen Time code</b>: only you know it. It's needed to change limits, allow blocked apps or turn controls off. Think of it as the key to the rule book.</li>
+</ul>
+<p>If they're the same, your child already knows the key to the rule book.</p>`},
+
+"forgot-code":{title:"Forgot the code?",kick:"Learn more",body:`
+<h1>Forgot the code, or your child figured it out?</h1>
+<p>Both happen. You can reset it and choose a new one. Apple's child safety guide has a page called <b>"Reset the Screen Time passcode on your child's devices"</b> with the steps.</p>
+<p><a href="https://support.apple.com/guide/child-safety/welcome">Open Apple's child safety guide</a></p>
+<p>If your child has guessed it, change it right away. Then have a calm talk about why the rules are there.</p>`},
+
+part3:{title:"Step 3: Safety settings",kick:"Step 3",body:`
+<h1>Check the safety settings</h1>
+<p>Apple turns several of these on automatically for a child this age. Tap each one to see what it does and what we suggest.</p>
+<p>Every setting lives on <b>your iPhone</b> at <span class="where">Settings &rarr; Family &rarr; your child's name</span>.</p>
+<ul class="path">
+ <li><button class="go" data-go="ask-buy"><span class="t"><b>Ask to Buy</b><small>Approve every app download</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="web"><span class="t"><b>Website filter</b><small>Block adult sites, or approve each new one</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="contacts"><span class="t"><b>Who they can message and call</b><small>Contacts you approve only</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="comm-safety"><span class="t"><b>Communication Safety</b><small>Blurs harmful photos in messages</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="time"><span class="t"><b>Daily time limits</b><small>Limits by type of app</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="schedule"><span class="t"><b>Schedule</b><small>Bedtime and school hours</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="ratings"><span class="t"><b>Age ratings</b><small>Apps, movies, TV and music</small></span><span class="arr">&rarr;</span></button></li>
+ <li><button class="go" data-go="games"><span class="t"><b>Game chat</b><small>No private messages from strangers</small></span><span class="arr">&rarr;</span></button></li>
+</ul>
+<p>Blocked apps aren't deleted. They just look greyed out until you allow them again.</p>`,
+next:"part4"},
+
+"ask-buy":{title:"Ask to Buy",kick:"Setting",body:`
+<h1>Ask to Buy</h1>
+<div class="plain"><b>What it does</b>Your child must ask before getting any app, even free ones, or buying anything inside an app. You get a notification and tap Approve or Decline.</div>
+<p><b>Where:</b> <span class="where">Apps &amp; Websites &rarr; Restrictions &rarr; Ask to Buy</span>, then turn on <b>Require Purchase Approval</b>.</p>
+<p><b>Suggested:</b> On. It's already on by default for children under 13.</p>`},
+
+web:{title:"Website filter",kick:"Setting",body:`
+<h1>Website filter</h1>
+<div class="plain"><b>What it does</b>Controls which websites open in Safari. Two levels:</div>
+<ul>
+<li><b>Approved Websites Only</b> ("Ask to Browse"): your child must ask before visiting any new website. Strictest.</li>
+<li><b>Limit Adult Websites</b>: adult sites are blocked; everything else opens.</li>
+</ul>
+<p><b>Where:</b> <span class="where">Apps &amp; Websites &rarr; Restrictions &rarr; Filtering</span></p>
+<p><b>Suggested:</b> start with <b>Approved Websites Only</b> (the default under 13). If homework requests become constant, switch to <b>Limit Adult Websites</b>.</p>`},
+
+contacts:{title:"Allowed contacts",kick:"Setting",body:`
+<h1>Who they can message, FaceTime and call</h1>
+<p><b>Where:</b> <span class="where">Allowed Contacts &rarr; During Screen Time</span></p>
+<p><b>Suggested:</b></p>
+<ol class="steps">
+<li>Choose <b>Contacts Only</b>.</li>
+<li>Turn on <b>Manage Contacts</b> and pick the people allowed.</li>
+<li>Turn off <b>Allow Contact Editing</b>, so your child can't add new people without you.</li>
+</ol>
+<p>When your child wants to talk to someone new, a request comes to you.</p>`},
+
+"comm-safety":{title:"Communication Safety",kick:"Setting",body:`
+<h1>Communication Safety</h1>
+<div class="plain"><b>What it does</b>If someone sends a photo or video with nudity, gore or violence in Messages or FaceTime, the iPad blurs it and warns your child before they see it.</div>
+<p><b>Where:</b> <span class="where">Communication Safety</span></p>
+<p><b>Suggested:</b> On. It's on by default for everyone under 18. Just confirm it.</p>`},
+
+time:{title:"Daily time limits",kick:"Setting",body:`
+<h1>Daily time limits ("Time Allowances")</h1>
+<div class="plain"><b>What it does</b>Sets how long each type of app (such as Entertainment, Games and Social Media) can be used per day.</div>
+<p><b>Where:</b> <span class="where">Time Allowances &rarr; Add</span></p>
+<p><b>Suggested:</b> start with Apple's age-based suggestions, then adjust. If your child needs a few minutes to finish something, you can give extra time from your phone.</p>`},
+
+schedule:{title:"Schedule",kick:"Setting",body:`
+<h1>Schedule</h1>
+<div class="plain"><b>What it does</b>Decides which apps work at which times of day, and on which days.</div>
+<p><b>Where:</b> <span class="where">Screen Time Schedule</span>, turn on <b>Schedule</b>, then <b>Add Schedule</b>. Pick the days, the times, and the apps allowed.</p>
+<p>Apple includes ready-made time windows such as Before School, School and After School, for weekdays and weekends.</p>
+<p><b>Suggested:</b> a bedtime block every night, plus school hours on weekdays.</p>`},
+
+ratings:{title:"Age ratings",kick:"Setting",body:`
+<h1>Age ratings</h1>
+<p><b>Where:</b> <span class="where">Content &amp; Privacy Restrictions &rarr; Content Restrictions</span></p>
+<p><b>Suggested for age 11:</b></p>
+<ul>
+<li>Apps: <b>9+</b></li>
+<li>Movies: <b>PG</b></li>
+<li>TV shows: <b>TV-PG</b></li>
+<li>Explicit music and podcasts: <b>off</b></li>
+</ul>`},
+
+games:{title:"Game chat",kick:"Setting",body:`
+<h1>Game chat with strangers</h1>
+<div class="plain"><b>What it does</b>Game Center is Apple's gaming network. Its private messages can come from people your child doesn't know.</div>
+<p><b>Where:</b> <span class="where">Apps &amp; Websites &rarr; Restrictions</span>, scroll to Game Center.</p>
+<p><b>Suggested:</b> set <b>Private Messaging</b> to <b>Blocked</b>.</p>`},
+
+part4:{title:"Step 4: Day-to-day",kick:"Step 4",body:`
+<h1>After setup: the day-to-day</h1>
+<p>Most of the work is answering requests, which takes seconds.</p>
+<ul>
+<li><b>Requests pop up as notifications</b> on your phone: a new app, a new website, a new contact or more time. Tap to approve or decline.</li>
+<li><b>Once a week, glance at Screen Time.</b> <span class="where">Settings &rarr; Family &rarr; your child's name</span> shows daily use and the most-used apps.</li>
+<li><b>Pause or extend on the spot.</b> The same screen lets you pause the iPad (for dinner, say) or give more time.</li>
+</ul>
+<h2>Settings help; talking matters more</h2>
+<ul>
+<li>Explain the rules and why they're there.</li>
+<li>Keep the iPad in shared rooms. The American Academy of Pediatrics suggests charging devices outside the bedroom and turning screens off about an hour before bed.</li>
+<li>Promise they won't lose the iPad for telling you about something upsetting or a stranger who contacted them.</li>
+<li>Loosen limits as your child shows they can handle them.</li>
+</ul>`,
+next:"checklist"},
+
+checklist:{title:"Final checklist",kick:"Finish",body:`
+<h1>Final checklist</h1>
+<p class="prog" id="prog"></p>
+<div class="rows" id="checks"></div>
+<h2>Need a hand?</h2>
+<ul>
+<li>Apple Support by phone: <b>1-800-275-2273</b></li>
+<li>Any Apple Store offers free help in person.</li>
+<li><a href="https://support.apple.com/guide/child-safety/welcome">Apple's child safety guide</a></li>
+</ul>
+<p class="src">Sources: Apple Support, <a href="https://support.apple.com/en-au/HT201304">Set up parental controls on your child's iPhone or iPad</a>; <a href="https://support.apple.com/guide/child-safety/get-started-with-family-sharing-ipl3lwnx5clv/27/web/1.0">Get started with Family Sharing</a>; <a href="https://support.apple.com/guide/child-safety/create-a-child-account-for-your-kid-yrp82w1vqinm/27/web/1.0">Create a Child Account</a>; <a href="https://support.apple.com/guide/child-safety/set-change-and-manage-a-screen-time-passcode-ty3v2rlzjie5/web">Screen Time passcode</a>; <a href="https://support.apple.com/102634">Transfer a child to another Family Sharing group</a>; <a href="https://support.apple.com/guide/aap-apple/dwpwek4yury5/web">AAP screen time guidance</a>.</p>`}
+};
+
+const CHECKS=[["update","Every family iPhone and iPad on version 27 or later"],["child-account","iPad set up with your child's own Child Account, in your family group"],["part2","Secret Screen Time code set, different from every other code"],["part2","You added to your child's Contacts"],["ask-buy","Ask to Buy on"],["web","Website filter on"],["contacts","Contacts Only, with Manage Contacts on"],["comm-safety","Communication Safety on"],["schedule","Bedtime schedule and daily limits set"],["ratings","Age ratings set (apps 9+)"],["games","Game Center private messaging blocked"],["part4","House rules talked through together"]];
+const KEY="ipad-guide-checks";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+const page=document.getElementById("page"),hero=document.getElementById("hero"),backBtn=document.getElementById("back"),backLbl=document.getElementById("backlbl"),trail=document.getElementById("trail");
+let stack=[{id:"home",y:0}];
+
+function render(restoreY){
+  const cur=stack[stack.length-1],p=P[cur.id]||P.home;
+  let h=p.body;
+  if(p.more&&p.more.length){h+=`<section class="more"><h2>Want to know more?</h2>`+p.more.map(m=>`<button class="side" data-go="${m}">${P[m].title}</button>`).join("")+`</section>`}
+  if(p.next){h+=`<button class="next" data-go="${p.next}">Next: ${P[p.next].title} &rarr;</button>`}
+  page.innerHTML=h;
+  hero.hidden=cur.id!=="home";
+  const prev=stack[stack.length-2];
+  backBtn.hidden=!prev;
+  if(prev)backLbl.textContent="Back to "+P[prev.id].title;
+  trail.innerHTML=stack.length>1?stack.map((s,i)=>i===stack.length-1?`<span>${P[s.id].title}</span>`:`<button data-jump="${i}">${P[s.id].title}</button> &rsaquo;`).join(" "):"";
+  if(cur.id==="checklist")drawChecks();
+  document.title=(cur.id==="home"?"":p.title+" · ")+"Your Child's iPad, Step by Step";
+  try{history.replaceState(null,"",cur.id==="home"?location.pathname+location.search:"#"+cur.id)}catch(e){}
+  page.style.animation="none";void page.offsetWidth;page.style.animation="";
+  window.scrollTo(0,restoreY||0);
+  if(!restoreY)page.focus({preventScroll:true});
+}
+function go(id){
+  if(!P[id])return;
+  stack[stack.length-1].y=window.scrollY;
+  const at=stack.findIndex(s=>s.id===id);
+  if(id==="home")stack=[{id:"home",y:0}];
+  else if(at>-1)stack=stack.slice(0,at+1);
+  else stack.push({id,y:0});
+  render(at>-1&&id!=="home"?stack[at].y:0);
+}
+function back(){if(stack.length<2)return;stack.pop();render(stack[stack.length-1].y)}
+function drawChecks(){
+  const box=document.getElementById("checks");
+  box.innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${done[i]?"checked":""}><span>${c[1]} <button class="inl" data-go="${c[0]}">how?</button></span></label>`).join("");
+  prog();
+}
+function prog(){const n=CHECKS.filter((c,i)=>done[i]).length;const el=document.getElementById("prog");if(el)el.textContent=n===CHECKS.length?"All done. Nicely handled.":n+" of "+CHECKS.length+" done"}
+
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);return}
+  const j=e.target.closest("[data-jump]");if(j){const i=+j.dataset.jump;const y=stack[i].y;stack=stack.slice(0,i+1);render(y)}
+});
+document.addEventListener("change",e=>{const c=e.target.closest("input[data-i]");if(c){done[c.dataset.i]=c.checked;save();prog()}});
+backBtn.addEventListener("click",back);
+document.getElementById("home").addEventListener("click",()=>go("home"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"||(e.altKey&&e.key==="ArrowLeft"))back()});
+
+const start=(location.hash||"").slice(1);
+if(P[start]&&start!=="home"){stack=[{id:"home",y:0},{id:start,y:0}]}
+render(0);
+}
+</script>
+</body>
+</html>
