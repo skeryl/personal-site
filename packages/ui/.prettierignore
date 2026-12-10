@@ -6,3 +6,6 @@ yarn.lock
 # Build output
 build/
 .svelte-kit/
+
+# Hand-written standalone pages served as-is; keep their markup untouched
+static/guides/
