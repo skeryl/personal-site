@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "images": {
+    "default": {
+      "dockerfile": "packages/dreidel-server/Dockerfile",
+      "context": "."
+    }
+  },
+  "services": {
+    "web": {
+      "image": "default",
+      "port": 8000
+    }
+  }
+}

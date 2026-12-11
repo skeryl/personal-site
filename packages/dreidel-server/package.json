@@ -1,0 +1,23 @@
+{
+  "name": "@sc/dreidel-server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "WebSocket game server for the dreidel exploration. Deployed on Disco.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --experimental-strip-types --no-warnings src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --external:ws --outfile=dist/index.mjs",
+    "start": "node dist/index.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sc/dreidel": "^0.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.12",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.5.0"
+  }
+}
